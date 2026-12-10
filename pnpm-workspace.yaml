@@ -1,0 +1,29 @@
+# pnpm settings for this (single-package) project. pnpm 11 reads its settings
+# from here; npm ignores this file.
+
+# Supply-chain hardening (see https://pnpm.io/supply-chain-security).
+# Don't install a version until it has been public for 3 days; most
+# malicious releases are caught and pulled within the first day.
+minimumReleaseAge: 4320
+# Refuse versions published with weaker trust (e.g. lost provenance) than
+# earlier releases of the same package - a common sign of a hijacked account.
+trustPolicy: no-downgrade
+# Dependency build scripts only run when approved here; unreviewed ones fail
+# the install (strictDepBuilds, pnpm 11 default).
+strictDepBuilds: true
+
+overrides:
+  # Keep every postcss in the tree on our direct version (Next bundles an
+  # older one). Same as package.json "overrides" for npm; keep both in sync.
+  postcss: ^8.5.10
+
+# Reviewed dependency build scripts (all denied; none is needed):
+# - @firebase/util: generates config from FIREBASE_WEBAPP_CONFIG (App Hosting); unused here
+# - protobufjs: only prints a version-scheme warning
+# - sharp: checks its prebuilt binary (installed as @img/sharp-*), else compiles from source
+# - unrs-resolver: checks its prebuilt binding (installed as @unrs/resolver-binding-*), else downloads one
+allowBuilds:
+  "@firebase/util": false
+  protobufjs: false
+  sharp: false
+  unrs-resolver: false
