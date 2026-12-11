@@ -5,6 +5,11 @@
 # Don't install a version until it has been public for 3 days; most
 # malicious releases are caught and pulled within the first day.
 minimumReleaseAge: 4320
+# Exempt first-party Google Firebase packages from the wait, so their security
+# fixes land right away (trustPolicy below still applies to them).
+minimumReleaseAgeExclude:
+  - firebase
+  - "@firebase/*"
 # Refuse versions published with weaker trust (e.g. lost provenance) than
 # earlier releases of the same package - a common sign of a hijacked account.
 trustPolicy: no-downgrade
@@ -15,7 +20,7 @@ strictDepBuilds: true
 overrides:
   # Keep every postcss in the tree on our direct version (Next bundles an
   # older one). Same as package.json "overrides" for npm; keep both in sync.
-  postcss: ^8.5.10
+  postcss: ^8.5.34
 
 # Reviewed dependency build scripts (all denied; none is needed):
 # - @firebase/util: generates config from FIREBASE_WEBAPP_CONFIG (App Hosting); unused here
